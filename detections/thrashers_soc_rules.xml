@@ -1,0 +1,55 @@
+<group name="thrashers_soc,windows,">
+
+  <!-- Rule 100100: Brute Force Against Hockey Ops Account (Event ID 4625) -->
+  <rule id="100100" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>ThrashersSOC: Possible brute-force attack against $(win.eventdata.targetUserName) (5+ failed logons in 60s).</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100101: Suspicious / Encoded PowerShell Execution (Event ID 4104) -->
+  <rule id="100101" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(-enc|-encodedcommand|Invoke-WebRequest|iwr\s|DownloadString|FromBase64String)</field>
+    <description>ThrashersSOC: Suspicious or encoded PowerShell script block detected on $(win.system.computer).</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100102: Unauthorized Local Account Creation / Persistence (Event ID 4720) -->
+  <rule id="100102" level="10">
+    <if_sid>60109</if_sid>
+    <field name="win.system.eventID">^4720$</field>
+    <description>ThrashersSOC: New local user account $(win.eventdata.targetUserName) created by $(win.eventdata.subjectUserName).</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100103: Windows Defender Tampering via PowerShell (Event ID 4104) -->
+  <rule id="100103" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Set-MpPreference|Add-MpPreference).*(DisableRealtimeMonitoring|ExclusionPath|DisableBehaviorMonitoring)</field>
+    <description>ThrashersSOC: Windows Defender tampering or exclusion attempt via PowerShell on $(win.system.computer).</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100104: Windows Defender Real-Time Protection Disabled (Event ID 5001) -->
+  <rule id="100104" level="12">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^5001$</field>
+    <description>ThrashersSOC: Windows Defender real-time protection disabled on $(win.system.computer).</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+
+</group>
