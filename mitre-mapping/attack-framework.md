@@ -10,9 +10,9 @@ This document maps custom Wazuh SIEM detection rules (`detections/thrashers_soc_
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- |
 | **Credential Access** | `T1110` | Brute Force | `100100` | Windows Security (`4625` / Rule `60122`) | 10 | **Validated (Attack #2)** |
 | **Execution** | `T1059.001` | Command and Scripting Interpreter: PowerShell | `100101` | PowerShell Operational (`4104`) | 12 | **Validated (Attack #1)** |
-| **Persistence** | `T1136.001` | Create Account: Local Account | `100102` | Windows Security (`4720` / Rule `60109`) | 10 | Pending (Capstone) |
-| **Defense Evasion** | `T1562.001` | Impair Defenses: Disable or Modify Tools | `100103` | PowerShell Operational (`4104`) | 12 | Pending (Capstone) |
-| **Defense Evasion** | `T1562.001` | Impair Defenses: Disable or Modify Tools | `100104` | Windows Defender (`5001`) | 12 | Pending (Capstone) |
+| **Persistence** | `T1136.001` | Create Account: Local Account | `100102` | Windows Security (`4720` / Rule `60109`) | 10 | **Validated (Capstone)** |
+| **Defense Evasion** | `T1562.001` | Impair Defenses: Disable or Modify Tools | `100103` | PowerShell Operational (`4104`) | 12 | **Validated (Capstone)** |
+| **Defense Evasion** | `T1562.001` | Impair Defenses: Disable or Modify Tools | `100104` | Windows Defender (`5001`) | 12 | **Prevented by Tamper Protection (Capstone)** |
 
 ---
 
@@ -36,6 +36,14 @@ Windows Security Logon Auditing (`Success and Failure`) and custom correlation l
 | :--- | :--- | :--- | :---: | :--- |
 | **Credential Access** | `T1110` | Brute Force | `100100`, `60122` | 7 consecutive failed SMB logons (`Event ID 4625`, `Logon Type 3`) from `192.168.195.128` within 25 seconds; Rule `100100` fired on attempt #5 |
 | **Credential Access** | `T1110.004` | Brute Force: Credential Stuffing | `100100`, `60122` | Targeted invalid credential pairs against `c.mercer`; zero follow-on `4624` successful logons confirmed |
+
+### Capstone — NHL Entry Draft Week Post-Exploitation (`INC-2026-003`)
+Validated persistence and defense-evasion detections on `ATL-THR-SCOUT01`:
+
+| Tactic | Technique ID | Technique Name | Wazuh Rule ID | Observed Activity on `ATL-THR-SCOUT01` |
+| :--- | :--- | :--- | :---: | :--- |
+| **Persistence** | `T1136.001` | Create Account: Local Account | `100102` | Unauthorized local account `svc_draft_sync` created (`Event ID 4720`) |
+| **Defense Evasion** | `T1562.001` | Impair Defenses: Disable or Modify Tools | `100103` | `Set-MpPreference -DisableRealtimeMonitoring $true` logged via PowerShell (`Event ID 4104`); blocked by Tamper Protection |
 
 ---
 
