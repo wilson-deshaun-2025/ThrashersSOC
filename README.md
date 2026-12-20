@@ -38,7 +38,7 @@ Custom Wazuh overview tracking top triggered rules, MITRE ATT&CK technique distr
 ### Live Detection Verification
 Validated custom PowerShell (`100101`) and brute-force (`100100`) detections against `ATL-THR-SCOUT01`, confirming real-time ingestion, correlation, and MITRE ATT&CK tagging in Wazuh:
 
-![Rule 100101 Encoded PowerShell Alert](screenshots/rule-100101-encoded-powershell-alert.png)
+![Rule 100101 Encoded PowerShell Alert](screenshots/attack1-rule-100101-alert.png)
 
 ---
 
